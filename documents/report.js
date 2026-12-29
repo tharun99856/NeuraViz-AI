@@ -44,8 +44,9 @@ figure { margin: 12px 0 16px; break-inside: avoid; } figure img { display: block
 svg { width: 100%; display: block; } svg text { font: 13px "Anek Telugu Variable"; fill: var(--soft); } svg .lab { fill: var(--ink); font-weight: 600; } .grid { stroke: #DCE3E0; } .ref { stroke: #7D8B87; stroke-width: 1.5; } .hit { fill: none; } circle.est { fill: var(--water); } circle.cmp { fill: var(--rust); } .line { fill: none; stroke-width: 2.5; } .line.est { stroke: var(--water); } .line.cmp { stroke: var(--rust); }
 .bars { display: grid; gap: 5px; margin: 8px 0; } .b { display: grid; grid-template-columns: 172px 1fr 44px; gap: 10px; align-items: center; font-size: 9.6pt; } .bt { height: 11px; background: #EEF2F0; } .bt i { display: block; height: 100%; border-radius: 0 3px 3px 0; -webkit-print-color-adjust: exact; } .est { background: var(--water); } .cmp { background: var(--rust); } .grey { background: #7D8B87; } .bv { font-weight: 700; }
 .src li { font-size: 9pt; line-height: 1.4; overflow-wrap: anywhere; } .hold { break-inside: avoid; }
+a { color: var(--water); }
 </style><body>
-<h1>Learning from Dry Borewells</h1><p class="sub">Using AI and old drilling bills to help a farmer decide where to stop, before the money is lost</p><p class="by"><b>Tharun Rathod</b><br>Final report, NeuraViz AI Challenge 2026-27</p>
+<h1>Learning from Dry Borewells</h1><p class="sub">Using AI and old drilling bills to help a farmer decide where to stop, before the money is lost</p><p class="by"><b>Tharun Rathod</b><br>Final report, NeuraViz AI Challenge 2026-27<br><b>Try the app:</b> <a href="https://tharun99856.github.io/NeuraViz-AI/">https://tharun99856.github.io/NeuraViz-AI/</a><br><b>See the code:</b> <a href="https://github.com/tharun99856/NeuraViz-AI">https://github.com/tharun99856/NeuraViz-AI</a></p>
 
 <div class="key"><h3 style="margin-top:0">In short</h3>
 <p>A farmer in Rayalaseema pays ₹1 to 1.5 lakh for a borewell, and about half of them fail [1]. What each failure taught is lost. My proposal was to learn from the old drilling bills. For this stage I turned it into a working app and tested it.</p>

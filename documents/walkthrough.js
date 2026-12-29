@@ -7,8 +7,7 @@ const at = (p) => new URL(p, import.meta.url);
 const APP = "https://tharun99856.github.io/NeuraViz-AI/";
 const CODE = "https://github.com/tharun99856/NeuraViz-AI";
 
-const picture = (file, alt) =>
-  `<img src="${at(`../research/shots/${file}.png`)}" alt="${alt}">`;
+const picture = (file, alt) => `<img src="${at(`../research/shots/${file}.png`)}" alt="${alt}">`;
 
 const html = `<!doctype html>
 <html lang="en">

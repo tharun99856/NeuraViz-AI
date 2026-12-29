@@ -1,0 +1,13 @@
+node_modules/
+.claude/
+.impeccable/
+.vercel/
+.env*
+# large downloads and generated files
+research/data/
+research/reports/
+documents/report.html
+# private notes for filling in the form
+submission/3-Summary-to-paste.txt
+# original proposal, kept out until its author chooses to publish it
+Dry Borewells in AP.pdf

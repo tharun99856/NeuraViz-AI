@@ -66,5 +66,25 @@ await go("before", 390, 844);
 await p.$eval(".advice", (e) => scrollTo(0, e.offsetTop - 10));
 await wait(300);
 await p.screenshot({ path: decodeURIComponent(new URL("phone.png", out).pathname.slice(1)) });
+// Save one sample bill, to show the code the owner gets and what is kept.
+await go("bill", 520);
+await click("[data-consent=advice]");
+await click("[data-act=sample-good]");
+await p.waitForFunction(() => document.querySelector("#check")?.innerText.includes("match."), {
+  timeout: 60000,
+});
+await click("[data-pick=wet][value=yes]");
+await p.$eval("[data-f=waterFt]", (e) => {
+  e.value = "380";
+  e.dispatchEvent(new Event("input", { bubbles: true }));
+});
+await click("[data-pick=still][value=yes]");
+await click("[data-pick=where][value=sample]");
+await click("[data-act=save-bill]");
+await wait(400);
+await shot("saved", ".advice", 12);
+await p.evaluate(() => (location.hash = "records"));
+await wait(400);
+await shot("records", ".card");
 console.log("errors:", errors, "| requests to other sites:", outside);
 await b.close();

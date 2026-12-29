@@ -30,6 +30,7 @@ On GitHub Pages, publish the `main` branch from the root folder. The first page 
     node research/publish.js         # puts the results in the app
     node documents/report.js         # writes the report
     node documents/slides.cjs        # writes the slides
+    node documents/walkthrough.js    # writes the app walkthrough
 
 `slides.cjs` also needs a separate theme helper that is not in this repository. The finished slides are in `submission/`.
 The Maine well records (about 30 MB) and the government PDFs are not in this repository. The first command downloads the well records. The PDFs are named in the report's sources.

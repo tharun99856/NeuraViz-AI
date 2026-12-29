@@ -2,6 +2,10 @@
 
 A phone app that learns from old drilling bills and helps a farmer decide how deep to drill.
 
+Try the app: https://tharun99856.github.io/NeuraViz-AI/
+
+Watch the demo: https://youtu.be/0qtyMa719s4
+
 ## Run it
 
 Needs Node.js. From this folder:

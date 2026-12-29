@@ -46,7 +46,7 @@ svg { width: 100%; display: block; } svg text { font: 13px "Anek Telugu Variable
 .src li { font-size: 9pt; line-height: 1.4; overflow-wrap: anywhere; } .hold { break-inside: avoid; }
 a { color: var(--water); }
 </style><body>
-<h1>Learning from Dry Borewells</h1><p class="sub">Using AI and old drilling bills to help a farmer decide where to stop, before the money is lost</p><p class="by"><b>Tharun Rathod</b><br>Final report, NeuraViz AI Challenge 2026-27<br><b>Try the app:</b> <a href="https://tharun99856.github.io/NeuraViz-AI/">https://tharun99856.github.io/NeuraViz-AI/</a><br><b>See the code:</b> <a href="https://github.com/tharun99856/NeuraViz-AI">https://github.com/tharun99856/NeuraViz-AI</a></p>
+<h1>Learning from Dry Borewells</h1><p class="sub">Using AI and old drilling bills to help a farmer decide where to stop, before the money is lost</p><p class="by"><b>Tharun Rathod</b>. Final report, NeuraViz AI Challenge 2026-27<br><b>Try the app:</b> <a href="https://tharun99856.github.io/NeuraViz-AI/">https://tharun99856.github.io/NeuraViz-AI/</a><br><b>Watch the demo:</b> <a href="https://youtu.be/0qtyMa719s4">https://youtu.be/0qtyMa719s4</a><br><b>See the code:</b> <a href="https://github.com/tharun99856/NeuraViz-AI">https://github.com/tharun99856/NeuraViz-AI</a></p>
 
 <div class="key"><h3 style="margin-top:0">In short</h3>
 <p>A farmer in Rayalaseema pays ₹1 to 1.5 lakh for a borewell, and about half of them fail [1]. What each failure taught is lost. My proposal was to learn from the old drilling bills. For this stage I turned it into a working app and tested it.</p>

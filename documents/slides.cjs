@@ -107,14 +107,17 @@ const txt = (s, t, o) =>
   s.addText(t, { isTextBox: true, margin: 0, fontSize: 18, color: C.text1, valign: "top", ...o });
 // Links are white in the theme because they only appear on the two brown slides.
 const APP = "https://tharun99856.github.io/NeuraViz-AI/";
+const VIDEO = "https://youtu.be/0qtyMa719s4";
 const appLink = (s) =>
   txt(
     s,
     [
       { text: "Try the app:  ", options: { bold: true, color: C.background1 } },
-      { text: APP, options: { hyperlink: { url: APP, tooltip: "Open the app" } } },
+      { text: APP, options: { hyperlink: { url: APP, tooltip: "Open the app" }, breakLine: true } },
+      { text: "Watch the demo:  ", options: { bold: true, color: C.background1 } },
+      { text: VIDEO, options: { hyperlink: { url: VIDEO, tooltip: "Watch the demo video" } } },
     ],
-    { x: X, y: 5.9, w: 10.5, h: 0.5, fontSize: 22, color: C.background1, objectName: "App link" },
+    { x: X, y: 5.75, w: 10.5, h: 0.9, fontSize: 22, color: C.background1, objectName: "App link" },
   );
 const foot = (s, t) => txt(s, t, { x: X, y: 6.92, w: 11, h: 0.32, fontSize: 12, color: C.accent6 });
 const box = (s, x, y, w, h, color = C.background2) =>

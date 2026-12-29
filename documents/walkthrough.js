@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const at = (p) => new URL(p, import.meta.url);
 const APP = "https://tharun99856.github.io/NeuraViz-AI/";
+const VIDEO = "https://youtu.be/0qtyMa719s4";
 const CODE = "https://github.com/tharun99856/NeuraViz-AI";
 
 const picture = (file, alt) => `<img src="${at(`../research/shots/${file}.png`)}" alt="${alt}">`;
@@ -26,13 +27,14 @@ const html = `<!doctype html>
   img[src*="check-"] { padding: 10px 12px; }
   section { break-inside: avoid; margin-top: 24px; }
   .try { background: #EAF1F7; border-radius: 6px; padding: 7px 12px 5px; margin: 0 0 12px; }
-  .links { margin: 14px 0 0; }
+  .links { margin: 14px 0; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .page { break-before: page; margin-top: 0; }
 </style>
 <h1>App walkthrough</h1>
 <p>Learning from Dry Borewells, by Tharun Rathod. NeuraViz AI Challenge 2026-27.</p>
 <p class="links"><b>Open the app:</b> <a href="${APP}">${APP}</a><br>
+<b>Watch the demo:</b> <a href="${VIDEO}">${VIDEO}</a> (2 minutes 36 seconds)<br>
 <b>See the code:</b> <a href="${CODE}">${CODE}</a></p>
 <p>The app opens on a phone or a computer, with no account. It starts in English, and Telugu is one tap away. The sample village, its borewells and its bills are all made up.</p>
 

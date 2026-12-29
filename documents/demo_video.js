@@ -155,27 +155,62 @@ async function card(html) {
 const big = (text, size = 76) =>
   `<div style="font-size:${size}px;line-height:1.05;font-weight:700;font-stretch:82%;margin-bottom:22px">${text}</div>`;
 
+/** A simple picture of holes in the ground. Blue at the bottom means water was found. */
+function drawing(holes) {
+  const shapes = holes
+    .map(
+      ({ x, depth, wet }) =>
+        `<rect x="${x - 13}" y="100" width="26" height="${depth}" rx="3" fill="#17211F"/>` +
+        (wet
+          ? `<ellipse cx="${x}" cy="${100 + depth}" rx="50" ry="21" fill="#3FA4F0"/>`
+          : `<path d="M${x - 17} ${depth + 112}l34 34m0-34l-34 34" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`),
+    )
+    .join("");
+  const plants = [30, 140, 260, 380, 490]
+    .map(
+      (x) =>
+        `<path d="M${x} 98V66m0 14q-18-2-20-20 18 2 20 20m0-8q18-2 20-20-18 2-20 20" stroke="#0F6B45" stroke-width="5" fill="#2E9A68"/>`,
+    )
+    .join("");
+  return `<svg viewBox="0 0 520 520" width="520"><rect width="520" height="100" fill="#DDEFFB"/><rect y="98" width="520" height="150" fill="#C98A5B"/><rect y="245" width="520" height="275" fill="#8C8F8C"/>${plants}${shapes}</svg>`;
+}
+
 // ---------- the scenes: what is said, the caption, and what happens on screen ----------
 const scenes = [
   {
-    say: "Hello, I am Tharun Rathod. My project is Learning from Dry Borewells. It is a phone app that helps a farmer decide where to stop drilling.",
+    say: "Hi! I am Tharun. Let me tell you a small story, about a farmer and water.",
     async run() {
       await card(
-        `${big("Learning from Dry Borewells")}<div>An app that helps a farmer decide where to stop drilling</div><div style="margin-top:44px;font-size:24px">Tharun Rathod | NeuraViz AI Challenge 2026-27</div>`,
+        `${big("A farmer, a hole, and some water")}<div>Learning from Dry Borewells</div><div style="margin-top:44px;font-size:24px">Tharun Rathod | NeuraViz AI Challenge 2026-27</div>`,
       );
     },
   },
   {
-    say: "In Rayalaseema, one borewell costs about one to one and a half lakh rupees. About half of them fail. The farmer loses the money, and nobody records why it failed.",
+    say: "Imagine a farmer called Ramu. His plants need water. So he digs a very deep hole, called a borewell. It costs one lakh rupees or more. But about half the time, no water comes. And his money is gone.",
     async run() {
       await card(
-        `${big("About half of new borewells fail")}<div>Each one costs about ₹1 to 1.5 lakh.<br>Nobody records why it failed.</div><div style="margin-top:44px;font-size:20px">Source: Deccan Chronicle, December 2026, on Rayalaseema</div>`,
+        `<div style="display:grid;grid-template-columns:1fr 520px;gap:50px;align-items:center"><div>${big("Half the time, no water")}<div>One hole costs ₹1 lakh or more.</div><div style="margin-top:30px;font-size:19px">Source: Deccan Chronicle, December 2026, on Rayalaseema</div></div>${drawing([{ x: 260, depth: 330 }])}</div>`,
       );
     },
   },
   {
-    caption: "Before drilling: a depth to stop at (sample village, made-up records)",
-    say: "This is the app, with a sample village. It looks at 23 old borewells near the farm. Its advice is, if you drill, plan to stop at 600 feet.",
+    say: "Here is the sad part. His neighbours already dug holes. Some found water, and some did not. But those old bills just sit in a drawer. So I made an app that learns from them.",
+    async run() {
+      await card(
+        `<div style="display:grid;grid-template-columns:1fr 520px;gap:50px;align-items:center"><div>${big("The neighbours already know")}<div>Their old bills say how deep they went.</div></div>${drawing(
+          [
+            { x: 80, depth: 190, wet: true },
+            { x: 200, depth: 330 },
+            { x: 320, depth: 230, wet: true },
+            { x: 440, depth: 340 },
+          ],
+        )}</div>`,
+      );
+    },
+  },
+  {
+    caption: "Ramu's farm (a made-up village): plan to stop at 600 feet",
+    say: "This is my app. It looks at the old holes near Ramu's farm. Then it tells him, if you dig, plan to stop at 600 feet.",
     async run() {
       await openApp();
       await overlay(this.caption);
@@ -184,8 +219,8 @@ const scenes = [
     },
   },
   {
-    caption: "Each line is one borewell. Blue means water was found.",
-    say: "Each line is one borewell. A blue dot means water was found. Eight borewells looked for water between 600 and 800 feet. None of them found it.",
+    caption: "One line = one hole. Blue dot = water!",
+    say: "See these lines? Each line is one hole. A blue dot means, yes, water! Now look below the red line. Eight holes went there. Zero water! So going deeper is probably a waste of money.",
     async run() {
       await overlay(this.caption);
       await frame(60);
@@ -193,8 +228,8 @@ const scenes = [
     },
   },
   {
-    caption: "Permission first. No name, phone number or photo is kept.",
-    say: "To add an old bill, the app first asks the farmer for permission. It does not keep the name, the phone number or the photo.",
+    caption: "First, the app asks: is it okay?",
+    say: "How does the app learn? From old bills. But first, it asks the farmer, is it okay? It never keeps his name, his phone number, or the photo of the bill.",
     async run() {
       await page.evaluate(() => {
         location.hash = "bill";
@@ -206,8 +241,8 @@ const scenes = [
     },
   },
   {
-    caption: "The app reads the bill and checks the sum",
-    say: "The app reads the bill photo and works out the sum again. This sample bill matches, so it can be used.",
+    caption: "It checks the maths, like a teacher checking homework",
+    say: "Now I show it a bill. The app reads it, and does the maths again. Just like a teacher checking homework. This one is correct!",
     async run() {
       await overlay(this.caption);
       await scrollTo("[data-act=sample-good]", 130);
@@ -225,8 +260,8 @@ const scenes = [
     },
   },
   {
-    caption: "This bill does not add up, so it is refused",
-    say: "This next bill does not match. The difference is 29,900 rupees. So the app refuses it.",
+    caption: "Wrong maths? The app says no.",
+    say: "But look at this one. The numbers do not add up. So the app says no.",
     async run() {
       await overlay(this.caption);
       await scrollTo("[data-act=sample-bad]", 130);
@@ -240,8 +275,8 @@ const scenes = [
     },
   },
   {
-    caption: "The farmer gets a code, and can delete the record at any time",
-    say: "After a good bill is saved, the farmer gets a code. With this code, the record can be deleted at any time.",
+    caption: "A secret code to delete it any time",
+    say: "The farmer also gets a secret code. If he changes his mind, he gives the code, and his record is deleted.",
     async run() {
       // The good bill is loaded again off screen, then saved on screen.
       await page.$eval("[data-act=sample-good]", (e) => e.click());
@@ -266,8 +301,8 @@ const scenes = [
     },
   },
   {
-    caption: "While drilling: continue or stop, with the reason",
-    say: "While drilling, the app says continue or stop. In this sample, at 600 feet, it says stop. It also tells the farmer the reason.",
+    caption: "While digging: keep going, or stop",
+    say: "When the machine is digging, the app keeps helping. Keep going. Keep going. Now stop! And it tells him why.",
     async run() {
       await page.evaluate(() => {
         location.hash = "drill";
@@ -282,8 +317,8 @@ const scenes = [
     },
   },
   {
-    caption: "New village with no bills: the app does not guess",
-    say: "What if a new village has no bills? Then the app does not guess. It says there is not enough evidence. It asks the volunteer to collect the ten closest bills first.",
+    caption: "No bills yet? The app says: I don't know",
+    say: "What if nobody in the village has shared a bill yet? Then the app is honest. It says, I don't know yet. Please bring me the ten closest bills first.",
     async run() {
       await page.evaluate(() => {
         location.hash = "before";
@@ -300,8 +335,8 @@ const scenes = [
     },
   },
   {
-    caption: "When enough bills come in, advice begins",
-    say: "When enough bills are added, the advice begins. At first, the app marks it as early advice.",
+    caption: "More bills, more help",
+    say: "When enough bills come in, it starts to help. It is like a new student. The more it sees, the more it learns.",
     async run() {
       await overlay(this.caption);
       await scrollTo(".controls", 20);
@@ -321,8 +356,8 @@ const scenes = [
     },
   },
   {
-    caption: "Tested on 16,615 real wells in the USA",
-    say: "I tested the method on 16,615 real wells in the USA. Between 100 and 200 feet, the plots rated best found water 38 percent of the time. The plots rated worst found it only 10 percent of the time.",
+    caption: "Tested on 16,615 real wells in America",
+    say: "Does it work? I tested it on more than sixteen thousand real wells in America. I looked between 100 and 200 feet deep. In the places my app liked most, about 4 out of 10 found water. In the places it liked least, only 1 out of 10.",
     async run() {
       await page.evaluate(() => {
         location.hash = "tests";
@@ -335,10 +370,10 @@ const scenes = [
     },
   },
   {
-    say: "It is not yet proven in Andhra Pradesh. The next step is a test in one village. Farmers have already paid for this knowledge. My app helps the next farmer use it. Please try the app. Thank you.",
+    say: "But I have not tested it in our villages yet. That is my next step. Until then, no farmer should depend on it. Every dry hole can teach us something. My app helps the next farmer learn from it. Try it yourself. Thank you!",
     async run() {
       await card(
-        `${big("Farmers have already paid for this knowledge", 64)}<div>Next step: a test in one village in Andhra Pradesh.<br>No farmer should rely on the app before that.</div><div style="margin-top:44px;font-size:30px;font-weight:700">Try the app: ${LINK.replace("https://", "").replace(/\/$/, "")}</div><div style="font-size:24px">Tharun Rathod</div>`,
+        `${big("Every dry hole can teach us something", 66)}<div>Next step: test it in one village in Andhra Pradesh.<br>Until then, no farmer should depend on it.</div><div style="margin-top:44px;font-size:30px;font-weight:700">Try the app: ${LINK.replace("https://", "").replace(/\/$/, "")}</div><div style="font-size:24px">Tharun Rathod</div>`,
       );
     },
   },

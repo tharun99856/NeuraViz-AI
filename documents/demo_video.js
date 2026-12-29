@@ -30,6 +30,11 @@ page.on("pageerror", (e) => errors.push(e.message));
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let frames = 0;
+let sceneStart = 0;
+
+// Length of each scene in frames, measured from the voice recording if there is one.
+const voiceFile = new URL("voice-frames.json", outDir);
+const voice = fs.existsSync(voiceFile) ? JSON.parse(fs.readFileSync(voiceFile)) : null;
 
 async function frame(count = 1) {
   const jpeg = await page.screenshot({ type: "jpeg", quality: 95 });
@@ -40,6 +45,11 @@ async function frame(count = 1) {
   }
 
   frames += count;
+}
+
+/** Holds the picture until this many seconds into the scene. */
+async function until(seconds) {
+  await frame(Math.max(0, Math.round(seconds * FPS) - (frames - sceneStart)));
 }
 
 // ---------- caption bar and pointer, drawn on top of the app ----------
@@ -223,7 +233,7 @@ const scenes = [
     say: "See these lines? Each line is one hole. A blue dot means, yes, water! Now look below the red line. Eight holes went there. Zero water! So going deeper is probably a waste of money.",
     async run() {
       await overlay(this.caption);
-      await frame(60);
+      await until(6.2);
       await moveTo(".stopline span");
     },
   },
@@ -236,7 +246,7 @@ const scenes = [
       });
       await wait(300);
       await overlay(this.caption);
-      await frame(90);
+      await until(5.6);
       await tap("[data-consent=advice]");
     },
   },
@@ -255,7 +265,7 @@ const scenes = [
       await wait(300);
       await overlay(this.caption);
       await scrollTo(".photo", 16);
-      await frame(95);
+      await until(4.8);
       await scrollTo("#check");
     },
   },
@@ -294,7 +304,7 @@ const scenes = [
       await wait(200);
       await overlay(this.caption);
       await page.$eval("[data-act=save-bill]", (e) => e.scrollIntoView({ block: "center" }));
-      await frame(25);
+      await until(0.4);
       await tap("[data-act=save-bill]");
       await page.evaluate(() => window.scrollTo(0, 0));
       await moveTo(".code");
@@ -309,7 +319,7 @@ const scenes = [
       });
       await wait(300);
       await overlay(this.caption);
-      await frame(40);
+      await until(0.6);
       await tap("[data-act=play]");
       await page.evaluate(() => window.scrollTo(0, 0));
       park();
@@ -330,7 +340,7 @@ const scenes = [
       await overlay(this.caption);
       await frame(45);
       await scrollTo(".two");
-      await frame(225);
+      await until(9.9);
       await scrollTo(".todo", 90);
     },
   },
@@ -349,7 +359,7 @@ const scenes = [
           },
           bills,
         );
-        await frame(6);
+        await frame(8);
       }
 
       await scrollTo(".advice", 60);
@@ -365,7 +375,7 @@ const scenes = [
       await page.waitForSelector(".proof");
       await wait(300);
       await overlay(this.caption);
-      await frame(120);
+      await until(7.2);
       await scrollTo(".proof .bars", 130);
     },
   },
@@ -386,11 +396,16 @@ const clock = (f) => {
 };
 
 const times = [];
-for (const scene of scenes) {
-  const start = frames;
+for (const [i, scene] of scenes.entries()) {
+  const start = (sceneStart = frames);
   await scene.run();
-  const needed = Math.round((scene.say.split(/\s+/).length / WORDS_PER_SECOND + 1.6) * FPS);
-  await frame(Math.max(FPS, needed - (frames - start)));
+  const needed =
+    voice?.[i] ?? Math.round((scene.say.split(/\s+/).length / WORDS_PER_SECOND + 1.6) * FPS);
+  if (frames - start > needed) {
+    throw new Error(`Part ${i + 1} needs ${frames - start} frames but has ${needed}.`);
+  }
+
+  await frame(needed - (frames - start));
   times.push([start, frames]);
   console.log(clock(start), "to", clock(frames), scene.caption ?? "card");
 }
@@ -403,6 +418,11 @@ fs.writeFileSync(
   new URL("timings.json", outDir),
   JSON.stringify(times.map(([a, b], i) => ({ from: a / FPS, to: b / FPS, say: scenes[i].say }))),
 );
+
+if (voice) {
+  process.exit();
+}
+
 const lines = scenes.map(
   (scene, i) =>
     `PART ${i + 1}   (${clock(times[i][0])} to ${clock(times[i][1])})\r\n${scene.say}\r\n`,
